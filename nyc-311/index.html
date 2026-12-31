@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYC 311 resolution analysis - Harikrishnan N</title>
+  <meta name="description" content="SQL analysis and interactive dashboard of 995,822 New York City 311 requests: which agencies, complaint types and boroughs have the slowest resolution.">
+  <meta property="og:title" content="NYC 311 resolution analysis - Harikrishnan N">
+  <meta property="og:description" content="Parks gets 5% of NYC's 311 requests but 39% of those not closed within 90 days. SQL analysis and interactive dashboard.">
+  <meta property="og:url" content="https://harikriz.netlify.app/nyc-311/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="canonical" href="https://harikriz.netlify.app/nyc-311/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="nav__name" href="../index.html">Harikrishnan N</a>
+    <nav aria-label="Page sections">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#findings">Findings</a>
+      <a href="#method">Method</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <h1>Parks gets 5% of New York's 311 requests, but 39% of the ones not closed in 90 days</h1>
+      <p>I analysed all 995,822 service requests opened from July to September 2026 to find where they get stuck. An independent project using SQL, Python and NYC Open Data.</p>
+    </section>
+
+    <section class="dash" id="dashboard" aria-label="Dashboard">
+      <div class="filters">
+        <label for="fAgency">Agency<select id="fAgency"></select></label>
+        <label for="fBorough">Borough<select id="fBorough"></select></label>
+        <button type="button" class="btn" id="fReset">Reset</button>
+      </div>
+
+      <dl class="kpis" id="kpis" aria-live="polite"></dl>
+
+      <div class="grid">
+        <section class="panel">
+          <h2>Requests not closed in 90 days, by agency</h2>
+          <p class="sub" id="agencySub"></p>
+          <div class="bars" id="agencyBars"></div>
+        </section>
+        <section class="panel">
+          <h2>How long requests take to close</h2>
+          <p class="sub" id="speedSub"></p>
+          <div class="bars" id="speedBars"></div>
+          <h2 class="second">Requests opened per week</h2>
+          <p class="sub">Full weeks starting Monday, 6 July to 27 September</p>
+          <div class="cols" id="weekCols"></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>Complaint types with the most requests not closed in 90 days</h2>
+        <p class="sub" id="tableSub"></p>
+        <div class="scroll"><table id="types">
+          <thead><tr><th scope="col">Complaint</th><th scope="col">Requests</th><th scope="col">Closed in 7 days</th><th scope="col">Not closed in 90 days</th><th scope="col">Share</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </section>
+    </section>
+
+    <section class="band" id="findings">
+      <h2>Findings</h2>
+      <div class="finding">
+        <h3>The citywide median hides two different systems</h3>
+        <div>
+          <p>Half of all requests close within 9 hours. But police requests are 46% of the volume, and half of those close in under 90 minutes. Take them out and the median is 5 days.</p>
+          <p><strong>Recommendation:</strong> report police and non-police requests separately. One citywide figure mostly tracks how many parking and noise complaints came in.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <h3>Trees are the biggest single backlog</h3>
+        <div>
+          <p>Four Parks tree complaints (overgrown branches, damaged trees, root and sidewalk damage, dead or dying trees) make up 31% of every request in the city not closed in 90 days. For root and sidewalk damage, 97% miss that mark.</p>
+          <p><strong>Recommendation:</strong> give long-running tree work its own queue, with a stated timescale. Tell residents at the start when a request will wait for scheduled work.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <h3>Staten Island looks slowest, but Queens has the gap to explain</h3>
+        <div>
+          <p>Staten Island has the highest share of slow requests, but it also gets more of the slow kinds. Adjusted for that mix it does better than expected. Queens does worse, by about 1,900 requests.</p>
+          <div class="mix" id="mix"></div>
+          <p><strong>Recommendation:</strong> start with park maintenance in Queens, where 61% of requests weren't closed in 90 days, against 11% in Brooklyn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--ink" id="method">
+      <h2>Method</h2>
+      <dl class="stack">
+        <div><dt>Open requests count</dt><dd>Requests still open stay in the percentiles as slower than any closed one.<small>Timing only closed requests would make agencies with big backlogs look faster than they are.</small></dd></div>
+        <div><dt>Equal time to close</dt><dd>Every request had 90 days to close before the data was extracted on 31 December 2026.<small>So a request from September is judged on the same terms as one from July.</small></dd></div>
+        <div><dt>Data problems</dt><dd id="quality"></dd></div>
+        <div><dt>Checks</dt><dd>Headline numbers were recomputed from the raw file in Python, without SQL, and matched.<small>If contradictory records are counted as closed, Parks' share rises from 39% to 43%, so the main finding holds.</small></dd></div>
+        <div><dt>Limits</dt><dd>"Closed" means the agency closed the record, not that the problem was fixed.<small>Agencies close records differently. Taxi (TLC) cases may stay open for a formal process, and 90% of Buildings (DOB) close times have a date only, so their timing can be off by up to a day. The data shows where delays are, not why.</small></dd></div>
+      </dl>
+      <div class="queries" id="queries"><h3>The SQL</h3></div>
+      <p class="source">Source: <a href="https://data.cityofnewyork.us/d/erm2-nwe9" target="_blank" rel="noopener">311 Service Requests, NYC Open Data</a>. Not affiliated with the City of New York.</p>
+    </section>
+  </main>
+
+  <footer class="band contact">
+    <div><h2>Want this kind of analysis on your team?</h2><p>I'm looking for business intelligence engineer, data analyst and business analyst roles.</p></div>
+    <ul>
+      <li><a href="mailto:harikrishnanz98@gmail.com">harikrishnanz98@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/harikriz" target="_blank" rel="noopener">linkedin.com/in/harikriz</a></li>
+      <li><a href="../index.html#projects">See my other projects</a></li>
+    </ul>
+  </footer>
+  <div class="tip" id="tip" role="status" hidden></div>
+  <script src="data.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

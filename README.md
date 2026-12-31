@@ -4,7 +4,8 @@ Personal portfolio of Harikrishnan N. Static, no build step.
 
 ## Files
 
-- `index.html`, `css/style.css`, `script.js`: the site. One page, one stylesheet, one small script (menu, section highlight, local time).
+- `index.html`, `css/site.css`, `site.js`: the portfolio page.
+- `nyc-311/`: NYC 311 case study with its own README. Shares `css/site.css`.
 - `404.html`, `_headers`: Netlify not-found page and security/cache headers.
 - `resume_data.json` -> `generate_resume.py` -> `Harikrishnan_2026.docx` and `.pdf`. Edit the JSON, run `python generate_resume.py`. PDF uses Word if installed, otherwise headless Chrome.
 - `robots.txt`, `sitemap.xml`, `google*.html`: search console.
@@ -12,7 +13,7 @@ Personal portfolio of Harikrishnan N. Static, no build step.
 
 ## Design
 
-Redesigned with the [unslop](https://github.com/heydamir/unslop) process by Damir Sokolovsky (CC BY 4.0): a six-step slate palette (#06141B to #CCD0CF) with no second hue, numbered chapter sections with framed cards, Inter 400/500 with IBM Plex Mono for figures, no gradients, glows, emoji or looping motion.
+Black, white and one mint field, following the visitor's light or dark setting. Space Grotesk headings, Inter text. The security policy in `_headers` blocks inline styles and scripts, so keep both in files.
 
 ## Deploy
 

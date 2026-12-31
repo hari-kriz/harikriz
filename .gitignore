@@ -30,3 +30,6 @@ personal_brand_website_spec.md
 # Local render helper
 _shot.html
 unslop-story/
+
+# Raw data download, not needed for deploy
+nyc-311/raw/
