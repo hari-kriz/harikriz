@@ -112,12 +112,30 @@
 
       <div class="projects">
         <article>
+          <h3>Org-wide catalog dashboard on 7 billion rows</h3>
+          <ol class="pipe"><li>Catalog data</li><li>Clean</li><li>Normalise</li><li>Join</li><li>Dashboard</li></ol>
+          <p>Trust &amp; Safety needed the full metadata of every live title, in every territory. That meant working through about 7 billion rows of catalog data that had to be cleaned and normalised before it could be joined.</p>
+          <p>I built the dashboard and the ETL jobs that power it. Complex SQL joins bring the cleaned sources together into one view of each live title per territory.</p>
+          <p class="result">One place for the whole Trust &amp; Safety org to look up live title metadata by territory.</p>
+          <p class="tech">SQL, ETL, data modelling, Amazon QuickSight</p>
+        </article>
+
+        <article>
           <h3>NYC 311 dashboard: where city requests get stuck</h3>
           <ol class="pipe"><li>Public data</li><li>Quality checks</li><li>SQL</li><li>Dashboard</li></ol>
           <p>An independent project on 995,822 public service requests. It includes an interactive dashboard, three recommendations and the SQL behind them.</p>
           <p class="result">Parks gets 5% of requests, but 39% of those not closed in 90 days.</p>
           <p class="tech">SQL, Python, JavaScript</p>
           <p><a class="btn" href="nyc-311/index.html">Open the dashboard</a></p>
+        </article>
+
+        <article>
+          <h3>Duplicate allocation agent</h3>
+          <ol class="pipe"><li>Allocation data</li><li>Trace merged IDs</li><li>Match to current ID</li><li>Flag duplicates</li><li>Slack + email</li></ol>
+          <p>The same title could be allocated twice in the team's main operations tool. The hard part is that titles merge: one can be absorbed into another and get a completely new identifier, so a simple ID match misses the duplicate.</p>
+          <p>I built an agent that checks the tool's backend data and follows each title through every merge, hop by hop. It maps old identifiers to the current one, so a duplicate is still caught after its ID changes.</p>
+          <p class="result">The team is alerted in Slack and by email, so they can act on each duplicate.</p>
+          <p class="tech">Python (boto3), AWS Lambda, S3, DynamoDB, Redshift, SES, Slack webhooks</p>
         </article>
 
         <article>
@@ -184,9 +202,9 @@
         <div><dt>Data analysis</dt><dd>SQL, Python, Excel, VBA<small>Defect deep dives, root cause analysis, cohort and trend comparisons, data quality checks and anomaly detection</small></dd></div>
         <div><dt>Reporting</dt><dd>Amazon QuickSight<small>Leadership dashboards, weekly and monthly business reviews, KPI definition and metric ownership</small></dd></div>
         <div><dt>Statistics and forecasting</dt><dd>Sampling, accuracy metrics, time series<small>Risk-based sampling design, precision and recall, backtested forecasts, capacity planning</small></dd></div>
-        <div><dt>Data modelling and pipelines</dt><dd>Redshift, DynamoDB, Lambda, CloudWatch<small>Scheduled ETL, wide reporting tables, data models across audit, policy and catalog sources</small></dd></div>
+        <div><dt>Data modelling and pipelines</dt><dd>Redshift, DynamoDB, S3, Lambda, CloudWatch<small>Scheduled ETL, cleaning and joining data at 7-billion-row scale, data models across audit, policy and catalog sources</small></dd></div>
         <div><dt>Business analysis</dt><dd>Requirements, process redesign, documentation<small>Work with operations, science, tech and program teams, plus SOPs, data dictionaries and runbooks</small></dd></div>
-        <div><dt>Automation</dt><dd>Flask, browser agents, Git<small>Audit workflows, queue and allocation logic, evidence capture</small></dd></div>
+        <div><dt>Automation</dt><dd>Flask, boto3, browser agents, Git<small>Audit workflows, queue and allocation logic, evidence capture, Slack and email alerts</small></dd></div>
       </dl>
     </section>
 
